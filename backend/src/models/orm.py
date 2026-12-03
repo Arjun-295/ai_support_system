@@ -1,7 +1,17 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Integer, String, Text, text
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    text,
+)
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -57,12 +67,49 @@ class Ticket(Base):
     category: Mapped[str] = mapped_column(String(30), nullable=False)
     priority: Mapped[str] = mapped_column(String(20), nullable=False)
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="OPEN")
+    idempotency_key: Mapped[str | None] = mapped_column(String(128))
+    request_hash: Mapped[str | None] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(nullable=False, server_default=text("NOW()"))
     updated_at: Mapped[datetime] = mapped_column(nullable=False, server_default=text("NOW()"))
+    messages: Mapped[list["TicketMessage"]] = relationship(
+        back_populates="ticket", cascade="all, delete-orphan"
+    )
     __table_args__ = (
         CheckConstraint("category IN ('PAYMENT','TECHNICAL','OTHER')", name="ck_tickets_category"),
         CheckConstraint("priority IN ('LOW','MEDIUM','HIGH','URGENT')", name="ck_tickets_priority"),
         CheckConstraint("status IN ('OPEN','IN_PROGRESS','RESOLVED','CLOSED')", name="ck_tickets_status"),
+        UniqueConstraint(
+            "customer_id",
+            "idempotency_key",
+            name="uq_tickets_customer_idempotency_key",
+        ),
+    )
+
+
+class TicketMessage(Base):
+    __tablename__ = "ticket_messages"
+    message_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    ticket_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("tickets.ticket_id", ondelete="CASCADE"), nullable=False
+    )
+    author_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.user_id", ondelete="RESTRICT"), nullable=False
+    )
+    author_role: Mapped[str] = mapped_column(String(20), nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(nullable=False, server_default=text("NOW()"))
+    ticket: Mapped["Ticket"] = relationship(back_populates="messages")
+
+    __table_args__ = (
+        CheckConstraint(
+            "author_role IN ('CUSTOMER','AGENT','ADMIN')",
+            name="ck_ticket_messages_author_role",
+        ),
+        Index(
+            "idx_ticket_messages_ticket_created",
+            "ticket_id",
+            text("created_at ASC"),
+        ),
     )
 
 

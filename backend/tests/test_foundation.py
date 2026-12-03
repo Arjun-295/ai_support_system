@@ -38,13 +38,13 @@ def test_phase1_model_names_exist():
         "conversations",
         "messages",
         "tickets",
+        "ticket_messages",
         "documents",
     }
 
 
 def test_ticket_and_document_validation():
     TicketCreate(
-        customer_id=uuid4(),
         subject="Cannot pay",
         description="Payment is failing",
         category="PAYMENT",

@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -15,7 +16,7 @@ class Settings(BaseSettings):
     environment: str = "development"
     log_level: str = "INFO"
     aws_region: str = "us-east-1"
-    auth_mode: str = "mock"
+    auth_mode: Literal["mock", "claims"] = "mock"
     mock_jwt_secret: str = "local-dev-secret-do-not-use-in-prod"
 
     postgres_host: str = "localhost"
@@ -36,7 +37,6 @@ class Settings(BaseSettings):
 
     aws_bearer_token_bedrock: str = ""
     bedrock_mantle_model: str = "openai.gpt-oss-120b"
-    bedrock_mantle_model_id: str = "openai.gpt-oss-120b"
     bedrock_embedding_model_id: str = "amazon.titan-embed-text-v2:0"
     bedrock_embedding_dimensions: int = Field(default=1024, ge=1)
 

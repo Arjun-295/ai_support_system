@@ -13,6 +13,16 @@ class ConfigurationError(AppError):
     code = "CONFIGURATION_ERROR"
 
 
+class AuthenticationError(AppError):
+    status_code = 401
+    code = "UNAUTHENTICATED"
+
+
+class AuthorizationError(AppError):
+    status_code = 403
+    code = "FORBIDDEN"
+
+
 class ValidationError(AppError):
     status_code = 400
     code = "VALIDATION_ERROR"

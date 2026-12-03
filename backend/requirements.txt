@@ -1,8 +1,11 @@
 alembic==1.17.2
-boto3==1.40.74
+boto3==1.44.18
 email-validator==2.3.0
+langchain-aws==1.10.0
+langchain-openai==1.8.5
+langgraph==1.2.25
 opensearch-py==3.1.0
-openai==2.8.0
+PyJWT==2.15.1
 psycopg[binary]==3.3.1
 pydantic==2.12.5
 pydantic-settings==2.12.0

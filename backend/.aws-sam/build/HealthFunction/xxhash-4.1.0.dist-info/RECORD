@@ -1,0 +1,10 @@
+xxhash/__init__.py,sha256=vyc_83BFxOhbQefUvO2200lG-g15J5eRHZFAdGQBEAw,1186
+xxhash/__init__.pyi,sha256=cjzi5S3uCzeJ8T5KiPLQrpJcimjWM-nD_SrBDzxMUbA,2390
+xxhash/_xxhash.cpython-314-x86_64-linux-gnu.so,sha256=78dORcwhFoSi6hCYHt7Orzsowk7_ZhUJRD2xPrykD90,2131192
+xxhash/py.typed,sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU,0
+xxhash/version.py,sha256=5hHes-uiUQVCKxIz0rFy7XVtaMCXeP6lPXPOk_JZPmU,18
+xxhash-4.1.0.dist-info/METADATA,sha256=vKJrpySb7ay34j8z_0XBxvXByx3i-nP28zr_DPXo9Oc,18519
+xxhash-4.1.0.dist-info/WHEEL,sha256=vcbVrxExgJlTOosPc8WxPVZmr1KHczqEhb55F8USbmQ,190
+xxhash-4.1.0.dist-info/top_level.txt,sha256=1PPSBP-gnjG59E5bigzMTzmT6BVWjHwnpzMiisPWZ5I,15
+xxhash-4.1.0.dist-info/RECORD,,
+xxhash-4.1.0.dist-info/licenses/LICENSE,sha256=t26ZUp8-RzcgKeEZFKj0uV1jE0Y-1aGlya_pbD4BURQ,1313

@@ -4,7 +4,7 @@ Description: Intelligent AI Customer Support System - Phase 1 foundation
 
 Globals:
   Function:
-    Runtime: python3.12
+    Runtime: python3.14
     Timeout: 30
     MemorySize: 256
     Environment:
@@ -25,3 +25,50 @@ Resources:
           Properties:
             Path: /api/v1/health
             Method: GET
+
+  TicketFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: src.handlers.tickets.handler
+      Events:
+        CreateTicket:
+          Type: Api
+          Properties:
+            Path: /api/v1/tickets
+            Method: POST
+        ListTickets:
+          Type: Api
+          Properties:
+            Path: /api/v1/tickets
+            Method: GET
+        GetTicket:
+          Type: Api
+          Properties:
+            Path: /api/v1/tickets/{ticket_id}
+            Method: GET
+        UpdateTicket:
+          Type: Api
+          Properties:
+            Path: /api/v1/tickets/{ticket_id}
+            Method: PATCH
+        ChangeTicketStatus:
+          Type: Api
+          Properties:
+            Path: /api/v1/tickets/{ticket_id}/status
+            Method: PATCH
+        AddTicketReply:
+          Type: Api
+          Properties:
+            Path: /api/v1/tickets/{ticket_id}/messages
+            Method: POST
+        ListAdminTickets:
+          Type: Api
+          Properties:
+            Path: /api/v1/admin/tickets
+            Method: GET
+        AssignTicket:
+          Type: Api
+          Properties:
+            Path: /api/v1/admin/tickets/{ticket_id}/assign
+            Method: PATCH

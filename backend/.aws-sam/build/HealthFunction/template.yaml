@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Intelligent AI Customer Support System - Phase 1 foundation
+
+Globals:
+  Function:
+    Runtime: python3.14
+    Timeout: 30
+    MemorySize: 256
+    Environment:
+      Variables:
+        AWS_REGION: us-east-1
+        ENVIRONMENT: development
+        LOG_LEVEL: INFO
+
+Resources:
+  HealthFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: main.health_handler
+      Events:
+        Health:
+          Type: Api
+          Properties:
+            Path: /api/v1/health
+            Method: GET
